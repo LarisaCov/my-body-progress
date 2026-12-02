@@ -1,0 +1,1 @@
+export const config={apiKey:"AIzaSyDzhLixpXfgGG-ZW983FM6JmCbqpHYBAPA",authDomain:"my-body-progress.firebaseapp.com",projectId:"my-body-progress",storageBucket:"my-body-progress.firebasestorage.app",messagingSenderId:"673098192056",appId:"1:673098192056:web:811e7bd4e19288368d504d"};

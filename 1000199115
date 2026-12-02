@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed(){return request.auth != null;}
+  function owner(uid){return signed() && request.auth.uid == uid;}
+  function coach(uid){return signed() && exists(/databases/$(database)/documents/users/$(uid)/coaches/$(request.auth.uid));}
+  match /users/{uid} {
+   allow read,write: if owner(uid);
+   match /measurements/{id} {allow read: if owner(uid)||coach(uid); allow write: if owner(uid);}
+   match /weights/{id} {allow read: if owner(uid)||coach(uid); allow write: if owner(uid);}
+   match /food/{id} {allow read,write: if owner(uid);}
+   match /journal/{id} {allow read,write: if owner(uid);}
+   match /coaches/{cid} {
+    allow read,delete: if owner(uid)||owner(cid);
+    allow create: if owner(uid) && uid != cid && request.resource.data.keys().hasOnly(['coachId','studentId']) && request.resource.data.coachId == cid && request.resource.data.studentId == uid;
+   }
+  }
+  match /{path=**}/coaches/{cid} {allow list: if signed() && resource.data.coachId == request.auth.uid;}
+ }
+}
