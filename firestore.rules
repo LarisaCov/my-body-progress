@@ -6,6 +6,32 @@ service cloud.firestore {
   function coach(uid){return signed() && exists(/databases/$(database)/documents/users/$(uid)/coaches/$(request.auth.uid));}
   match /users/{uid} {
    allow read,write: if owner(uid);
+   match /shared/profile {
+    allow read: if owner(uid) || coach(uid) || (signed() && exists(/databases/$(database)/documents/users/$(request.auth.uid)/coaches/$(uid)));
+    allow write: if owner(uid) && request.resource.data.keys().hasOnly(['name']) && request.resource.data.name is string && request.resource.data.name.size() <= 100;
+   }
+   match /{personalCollection}/{id} { allow read,write: if owner(uid) && personalCollection in ['v5favorites','v5recipes','v5menu','v5videos','v5activities','v5challenges','v5settings']; }
+   match /recipes/{id} { allow read,write: if owner(uid); }
+   match /plans/{id} {
+    allow read: if owner(uid) || (coach(uid) && resource.data.coachId == request.auth.uid);
+    allow create: if coach(uid) && request.resource.data.coachId == request.auth.uid;
+    allow update: if coach(uid) && resource.data.coachId == request.auth.uid && request.resource.data.coachId == request.auth.uid;
+   }
+   match /training/{cid}/replies/{sid} {
+    allow read: if owner(uid) || (owner(cid) && coach(uid));
+    allow create,update: if owner(uid) && exists(/databases/$(database)/documents/users/$(uid)/coaches/$(cid)) && request.resource.data.keys().hasOnly(['state','notes']) && request.resource.data.state in ['Confirmat','Reprogramare solicitată'] && request.resource.data.notes is string;
+   }
+   match /training/{cid} {
+    function linked(){return exists(/databases/$(database)/documents/users/$(uid)/coaches/$(cid));}
+    allow read: if owner(uid) || (owner(cid) && linked());
+    allow create: if linked() && ((owner(uid) && request.resource.data.keys().hasOnly(['availability'])) || (owner(cid) && request.resource.data.keys().hasOnly(['pack','sessions'])));
+    allow update: if linked() && ((owner(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['availability'])) || (owner(cid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pack','sessions'])));
+   }
+   match /checkins/{id} {
+    allow read: if owner(uid)||coach(uid);
+    allow create,delete: if owner(uid);
+    allow update: if coach(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['feedback']) && request.resource.data.feedback is string;
+   }
    match /measurements/{id} {allow read: if owner(uid)||coach(uid); allow write: if owner(uid);}
    match /weights/{id} {allow read: if owner(uid)||coach(uid); allow write: if owner(uid);}
    match /food/{id} {allow read,write: if owner(uid);}

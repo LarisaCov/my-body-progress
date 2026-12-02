@@ -1,10 +1,4 @@
-MY BODY PROGRESS – V1
-1. Extrage arhiva. Încarcă fișierele în rădăcina repository-ului GitHub (nu date personale).
-2. Firebase > Firestore > Rules: înlocuiește regulile cu firestore.rules și Publish.
-3. Firestore > Indexes: creează index single-field pentru colecția coaches, câmp coachId, Ascending, scope Collection group. Dacă interfața nu permite, folosește linkul din eroarea Firestore sau Firebase CLI cu firestore.indexes.json.
-4. GitHub > Settings > Pages > Deploy from a branch > main > / (root) > Save.
-5. Firebase > Authentication > Settings > Authorized domains: adaugă larisacov.github.io dacă este necesar.
-6. Deschide URL-ul afișat de GitHub Pages. Intră cu contul deja creat. Introdu datele inițiale cu data 2026-11-23. Nu sunt incluse în cod.
-7. Creează un cont de test separat. În Antrenori copiază ID-ul acestuia, apoi acordă acces din contul principal. Verifică citirea greutății și măsurătorilor, refuzul accesului la jurnal și revocarea din ambele conturi. Nu folosi date reale până la verificarea regulilor.
-8. Chrome > meniu > Adaugă pe ecranul de pornire / Instalează dacă este disponibil.
-Limitări: conexiunea Firebase și regulile nu au fost testate live; sintaxa JavaScript a fost verificată. Aplicația necesită internet. Nu include catalog extern de alimente, favorite, comentarii sau sincronizare fitness. Un singur cântar pe zi, măsurători parțiale pe zi. Colaborarea se acordă prin UID, nu prin invitație email. Revocarea nu poate șterge copii făcute anterior de antrenor. Recompensa este o notă personală, nu un sistem automat. Nu există backup automat. Înainte de comercializare sunt necesare audit de securitate, protecția datelor, teste și proceduri de export/ștergere cont.
+MY BODY PROGRESS V5 – candidat integrat pentru testare
+Păstrează firebase-config.js, manifest.json și iconurile existente. Nu publica rețetele private.
+Înainte de instalare: salvează fișierele V4 și exportă datele disponibile. Testează cu un cont separat, preferabil proiect Firebase separat. Publică regulile noi doar după verificare în emulator; apoi actualizează index.html, app.js, personal.js, style.css și sw.js. Nu șterge colecțiile existente. Regulile adaugă doar colecții private V5.
+Teste efectuate: verificare sintactică JavaScript. Nu s-au efectuat teste live Firebase, emulator, Android sau cameră. Scannerul folosește BarcodeDetector dacă este disponibil, altfel cod manual. Open Food Facts necesită conexiune și poate avea produse incomplete. Rețetele demonstrative sunt generice, nu cele private ale antrenorului. Exportul nu include subcolecția replies; ștergerea disponibilă vizează doar colecțiile noi V5. Ștergerea completă contului nu este implementată. Nu există sincronizare automată cu ceasuri, notificări sau generator automat de meniuri. Istoricul sport este listă, nu grafic per exercițiu. Verifică toate funcțiile V4 și V5 înainte de publicare. Datele V4 nu sunt migrate.
